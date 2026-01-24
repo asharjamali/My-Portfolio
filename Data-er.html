@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Engineering - Ashhar's Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #eeeeee;
+            background-color: #121212;
+            overflow-x: hidden;
+            transition: background-color 0.8s ease;
+        }
+        body.red {
+            background-color: #b71c1c; /* Deep red on title click */
+        }
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #c62828 0%, #e57373 100%);
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ffffff15"><polygon points="0,100 1000,0 1000,100"/></svg>');
+            animation: wave 20s linear infinite;
+        }
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-1000px); }
+        }
+        .header-content h1#title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+        .header-content h1#title:hover {
+            color: #ff8a80;
+            transform: scale(1.05);
+        }
+        .header-content p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out 0.3s both;
+            opacity: 0.9;
+        }
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            padding: 80px 0;
+            background: #1e1e1e;
+        }
+        .stat-item {
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .stat-item:hover {
+            transform: translateY(-20px) scale(1.1);
+        }
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #e57373;
+            display: block;
+        }
+        .stat-label {
+            font-size: 1.2rem;
+            color: #bbbbbb;
+            margin-top: 10px;
+        }
+        /* Services */
+        .services {
+            padding: 100px 0;
+            background: #121212;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 80px;
+            color: #e57373;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            width: 120px;
+            height: 5px;
+            background: #e57373;
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        .service-card {
+            background: #1e1e1e;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid #333;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        .service-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s ease;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #e57373, #ff8a80);
+            transition: left 0.5s ease;
+        }
+        .service-card:hover::before {
+            left: 0;
+        }
+        .service-card:hover {
+            transform: translateY(-25px);
+            box-shadow: 0 35px 70px rgba(229, 115, 115, 0.4);
+        }
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #e57373, #ff8a80);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.2rem;
+            color: white;
+            transition: all 0.4s ease;
+        }
+        .service-card:hover .service-icon {
+            transform: scale(1.15) rotate(8deg);
+            box-shadow: 0 15px 35px rgba(229, 115, 115, 0.6);
+        }
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+            text-align: center;
+        }
+        .service-card p {
+            color: #bbbbbb;
+            text-align: center;
+            line-height: 1.8;
+        }
+        /* Skills Section */
+        .skills {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #1a1a1a 0%, #252525 100%);
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        .skill-category {
+            background: #1e1e1e;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        .skill-category.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s ease;
+        }
+        .skill-category:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(229, 115, 115, 0.3);
+        }
+        .category-title {
+            font-size: 1.5rem;
+            color: #e57373;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            background: #252525;
+            border-radius: 12px;
+            transition: all 0.4s ease;
+        }
+        .skill-item:hover {
+            background: linear-gradient(135deg, #e5737315, #ff8a8015);
+            transform: translateX(15px);
+        }
+        .skill-name {
+            font-weight: 500;
+            color: #eeeeee;
+        }
+        .skill-level {
+            background: linear-gradient(90deg, #e57373, #ff8a80);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        /* CTA Section */
+        .cta {
+            padding: 120px 0;
+            text-align: center;
+            background: linear-gradient(135deg, #c62828 0%, #e57373 100%);
+            color: white;
+            position: relative;
+        }
+        .cta h2 {
+            font-size: 3rem;
+            margin-bottom: 25px;
+        }
+        .cta p {
+            font-size: 1.3rem;
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+        .cta-button {
+            display: inline-block;
+            background: #e57373;
+            color: white;
+            padding: 20px 60px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        .cta-button:hover {
+            transform: translateY(-8px);
+            background: #ff8a80;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content h1#title { font-size: 2.8rem; }
+            .stats { flex-direction: column; gap: 40px; }
+            .services-grid, .skills-grid { grid-template-columns: 1fr; }
+            .cta h2 { font-size: 2.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <section class="header">
+        <div class="header-content container">
+            <h1 id="title">Data Engineering</h1>
+            <p>I design and build robust, scalable data pipelines and infrastructure to enable efficient data flow, storage, and processing at any scale.</p>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="stat-item fade-in">
+            <span class="stat-number">110+</span>
+            <span class="stat-label">Pipelines Built</span>
+        </div>
+        <div class="stat-item fade-in">
+            <span class="stat-number">40+</span>
+            <span class="stat-label">Happy Clients</span>
+        </div>
+        <div class="stat-item fade-in">
+            <span class="stat-number">99.9%</span>
+            <span class="stat-label">Data Reliability</span>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title fade-in">My Data Engineering Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-project-diagram"></i></div>
+                    <h3>ETL/ELT Pipeline Development</h3>
+                    <p>Building efficient extract, transform, load pipelines for batch and real-time data processing.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-stream"></i></div>
+                    <h3>Streaming Data Architecture</h3>
+                    <p>Implementing real-time data ingestion and processing with Kafka, Flink, or Spark Streaming.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-database"></i></div>
+                    <h3>Data Warehousing & Lakes</h3>
+                    <p>Designing and managing modern data warehouses (Snowflake, BigQuery) and data lakes (S3, Delta Lake).</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-cogs"></i></div>
+                    <h3>Orchestration & Scheduling</h3>
+                    <p>Automating workflows with Apache Airflow, Dagster, or cloud-native orchestrators.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-fire"></i></div>
+                    <h3>Big Data Processing</h3>
+                    <p>Scalable processing with Apache Spark, Hadoop, or cloud services like EMR and Databricks.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Data Quality & Governance</h3>
+                    <p>Implementing monitoring, validation, lineage, and compliance for trustworthy data.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="skills">
+        <div class="container">
+            <h2 class="section-title fade-in">Technical Skills & Tools</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <div class="category-title"><i class="fas fa-code"></i> Programming & Frameworks</div>
+                    <div class="skill-item"><span class="skill-name">Python / Scala</span><span class="skill-level">Expert</span></div>
+                    <div class="skill-item"><span class="skill-name">Apache Spark / Databricks</span><span class="skill-level">Expert</span></div>
+                    <div class="skill-item"><span class="skill-name">Apache Airflow</span><span class="skill-level">Expert</span></div>
+                </div>
+                <div class="skill-category">
+                    <div class="category-title"><i class="fas fa-stream"></i> Streaming & Messaging</div>
+                    <div class="skill-item"><span class="skill-name">Apache Kafka</span><span class="skill-level">Expert</span></div>
+                    <div class="skill-item"><span class="skill-name">Kafka Streams / KSQL</span><span class="skill-level">Advanced</span></div>
+                    <div class="skill-item"><span class="skill-name">Flink (Basics)</span><span class="skill-level">Advanced</span></div>
+                </div>
+                <div class="skill-category">
+                    <div class="category-title"><i class="fas fa-cloud"></i> Cloud & Storage</div>
+                    <div class="skill-item"><span class="skill-name">AWS (Glue, EMR, S3)</span><span class="skill-level">Expert</span></div>
+                    <div class="skill-item"><span class="skill-name">GCP (Dataflow, BigQuery)</span><span class="skill-level">Expert</span></div>
+                    <div class="skill-item"><span class="skill-name">Snowflake / Delta Lake</span><span class="skill-level">Advanced</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Engineer Your Data Infrastructure?</h2>
+            <p>Need scalable, reliable data pipelines for your organization? Let's build the foundation for your data-driven success!</p>
+            <a href="/index.html#contact" class="cta-button">Start Your Data Project <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <script>
+        // Title click → toggle red background
+        document.getElementById('title').addEventListener('click', () => {
+            document.body.classList.toggle('red');
+        });
+
+        // Intersection Observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in, .service-card, .skill-category, .section-title').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Stats counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                let text = counter.textContent;
+                let target = parseFloat(text.replace(/[^\d.]/g, ''));
+                let suffix = text.replace(/[\d.]/g, '');
+                const increment = target / 100;
+                let current = 0;
+                const update = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = (suffix.includes('%') ? current.toFixed(1) : Math.floor(current)) + suffix;
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.textContent = target + suffix;
+                    }
+                };
+                update();
+            });
+        }
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                animateCounters();
+                statsObserver.unobserve(entries[0].target);
+            }
+        });
+        statsObserver.observe(document.querySelector('.stats'));
+    </script>
+</body>
+</html>
