@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Me - Ashhar</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, .modal-overlay {
+      font-family: 'Poppins', sans-serif;
+      background: #0a0a15;
+      color: #e0e0ff;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Shared Starry Background for both main page & modal */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(255,255,255,0.9);
+      animation: twinkle 5s infinite alternate, drift 140s linear infinite;
+      opacity: 0.65;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.7); }
+      50%      { opacity: 1;   transform: scale(1.3); }
+    }
+
+    @keyframes drift {
+      0%   { transform: translate(0, 0); }
+      100% { transform: translate(var(--drift-x), var(--drift-y)); }
+    }
+
+    .container, .modal-body {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    header {
+      text-align: center;
+      padding: 160px 0 100px;
+    }
+
+    h1 {
+      font-size: 4.8rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #a78bfa, #60a5fa, #34d399, #a78bfa);
+      background-size: 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 10s ease infinite;
+      margin-bottom: 24px;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .tagline {
+      font-size: 1.5rem;
+      color: #a5b4fc;
+      max-width: 720px;
+      margin: 0 auto 50px;
+      opacity: 0.92;
+    }
+
+    .about-content {
+      background: rgba(20, 20, 45, 0.75);
+      border-radius: 24px;
+      padding: 60px 45px;
+      border: 1px solid rgba(120,120,180,0.28);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 80px rgba(0,0,0,0.6);
+      margin-bottom: 100px;
+      transition: all 0.5s ease;
+    }
+
+    .about-content:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 40px 120px rgba(0,0,0,0.75);
+      border-color: rgba(167,139,250,0.45);
+    }
+
+    .about-content p {
+      font-size: 1.18rem;
+      margin-bottom: 32px;
+      color: #d1d5ff;
+    }
+
+    .highlight-text {
+      color: #c084fc;
+      font-weight: 600;
+      background: linear-gradient(90deg, #c084fc, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .read-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(90deg, #7c3aed, #3b82f6);
+      color: white;
+      border: none;
+      padding: 18px 48px;
+      font-size: 1.22rem;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: 0 14px 50px rgba(124,58,237,0.5);
+    }
+
+    .read-more-btn:hover {
+      transform: translateY(-7px) scale(1.05);
+      box-shadow: 0 30px 80px rgba(124,58,237,0.7);
+      background: linear-gradient(90deg, #8b5cf6, #60a5fa);
+    }
+
+    /* ====================== MODAL ====================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8,8,22,0.96);
+      backdrop-filter: blur(16px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-content {
+      position: relative;
+      width: 92%;
+      max-width: 880px;
+      max-height: 94vh;
+      background: rgba(20,20,50,0.97);
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 60px 140px rgba(0,0,0,0.85);
+      border: 1px solid rgba(160,160,200,0.22);
+      transform: scale(0.82) translateY(100px);
+      opacity: 0;
+      transition: all 0.9s cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    .modal-overlay.show .modal-content {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 32px;
+      right: 36px;
+      background: rgba(255,255,255,0.06);
+      border: none;
+      color: #ccc;
+      font-size: 2.8rem;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.45s;
+      z-index: 10;
+    }
+
+    .modal-close:hover {
+      background: rgba(239,68,68,0.9);
+      color: white;
+      transform: rotate(180deg) scale(1.1);
+    }
+
+    .modal-gradient {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 260px;
+      background: linear-gradient(135deg, #7c3aed 0%, #3b82f6 50%, #10b981 100%);
+      opacity: 0.13;
+      pointer-events: none;
+    }
+
+    .modal-body {
+      position: relative;
+      z-index: 2;
+      padding: 110px 55px 80px;
+      overflow-y: auto;
+      max-height: 94vh;
+    }
+
+    .modal-title {
+      font-size: 4.4rem;
+      font-weight: 900;
+      text-align: center;
+      background: linear-gradient(90deg, #c084fc, #60a5fa, #34d399, #c084fc);
+      background-size: 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 10s ease infinite;
+      margin-bottom: 16px;
+    }
+
+    .modal-subtitle {
+      text-align: center;
+      font-size: 1.55rem;
+      color: #c7d2fe;
+      margin-bottom: 70px;
+      font-weight: 400;
+    }
+
+    .modal-section {
+      background: rgba(30,30,65,0.6);
+      border-radius: 20px;
+      padding: 36px;
+      margin-bottom: 45px;
+      border: 1px solid rgba(160,160,200,0.22);
+      transition: all 0.5s ease;
+      opacity: 0;
+      transform: translateY(50px);
+    }
+
+    .modal-overlay.show .modal-section {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal-section:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+      border-color: rgba(167,139,250,0.5);
+    }
+
+    .modal-section h3 {
+      color: #a5b4fc;
+      font-size: 1.85rem;
+      margin-bottom: 20px;
+    }
+
+    .modal-section p {
+      font-size: 1.14rem;
+      color: #d1d5ff;
+    }
+
+    .pill-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 24px;
+      justify-content: center;
+    }
+
+    .pill {
+      background: rgba(124,58,237,0.18);
+      border: 1px solid rgba(124,58,237,0.4);
+      color: #e0e7ff;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      transition: all 0.4s;
+    }
+
+    .pill:hover {
+      background: rgba(124,58,237,0.4);
+      transform: translateY(-6px) scale(1.06);
+      box-shadow: 0 12px 35px rgba(124,58,237,0.4);
+    }
+
+    .quote {
+      font-style: italic;
+      font-size: 1.5rem;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 45px 35px;
+      border-left: 7px solid #a78bfa;
+      background: rgba(30,30,65,0.5);
+      border-radius: 18px;
+      margin: 35px 0;
+    }
+
+    .modal-contact {
+      text-align: center;
+      margin-top: 70px;
+    }
+
+    .modal-contact a {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(90deg, #7c3aed, #3b82f6);
+      color: white;
+      padding: 22px 58px;
+      border-radius: 999px;
+      font-size: 1.35rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.55s cubic-bezier(0.34,1.56,0.64,1);
+      box-shadow: 0 18px 60px rgba(124,58,237,0.5);
+    }
+
+    .modal-contact a:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 40px 100px rgba(124,58,237,0.75);
+      background: linear-gradient(90deg, #8b5cf6, #60a5fa);
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 120px 0 80px; }
+      h1 { font-size: 3.6rem; }
+      .modal-body { padding: 100px 30px 70px; }
+      .modal-title { font-size: 3.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Starry background (shared for body & modal) -->
+  <div class="stars" id="starsContainer"></div>
+
+  <div class="container">
+    <header>
+      <h1>Ashhar</h1>
+      <p class="tagline">Crafting tomorrow's digital experiences — today</p>
+    </header>
+
+    <div class="about-content">
+      <p>Hey! I'm a passionate <span class="highlight-text">full-stack developer</span> & multi-domain tech creator from Delhi, India.</p>
+      <p>I love turning ideas into fast, beautiful and scalable digital products — be it modern web apps, intelligent AI features, robust cloud infrastructure, clean data pipelines or intuitive user interfaces.</p>
+      <p>From pixel-perfect frontends to production-grade backends and everything in between — I enjoy solving real problems with clean, maintainable code.</p>
+
+      <button class="read-more-btn" id="openModalBtn">
+        <i class="fas fa-user-astronaut"></i> Discover More About Me
+      </button>
+    </div>
+  </div>
+
+  <!-- ====================== READ MORE MODAL ====================== -->
+  <div id="aboutModal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close">×</button>
+      <div class="modal-gradient"></div>
+
+      <!-- Stars inside modal too (same animation) -->
+      <div class="stars" id="modalStars"></div>
+
+      <div class="modal-body">
+        <h2 class="modal-title">Hey, I'm Ashhar</h2>
+        <p class="modal-subtitle">Full-Stack • Cloud • AI/ML • Data • Design • Networks</p>
+
+        <div class="modal-section">
+          <h3>Who I Am</h3>
+          <p>Delhi ka ladka jo raat bhar code likhta hai aur subah coffee pe sochta hai ki aaj kya naya seekhna hai. Technology ke har layer ko samajhna aur usme mastery haasil karna mera junoon hai.</p>
+        </div>
+
+        <div class="modal-section">
+          <h3>What Gets Me Out of Bed</h3>
+          <div class="pill-container">
+            <span class="pill">Next.js 15 + React Server Components</span>
+            <span class="pill">TypeScript everywhere</span>
+            <span class="pill">Serverless + Edge functions</span>
+            <span class="pill">AI agents & RAG pipelines</span>
+            <span class="pill">Real-time data streaming</span>
+            <span class="pill">Clean architecture & DevOps</span>
+            <span class="pill">Pixel-perfect, accessible UI/UX</span>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h3>My Current Arsenal (2026)</h3>
+          <div class="pill-container">
+            <span class="pill">React • Next.js • TypeScript</span>
+            <span class="pill">Tailwind • shadcn/ui • Framer Motion</span>
+            <span class="pill">Node.js • NestJS • tRPC</span>
+            <span class="pill">Python • FastAPI • Pydantic</span>
+            <span class="pill">PostgreSQL • Prisma • Drizzle ORM</span>
+            <span class="pill">AWS • Vercel • Railway • Fly.io</span>
+            <span class="pill">Docker • Kubernetes • Terraform</span>
+            <span class="pill">LangChain • LlamaIndex • Hugging Face</span>
+            <span class="pill">Kafka • Airflow • Spark</span>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h3>My Core Belief</h3>
+          <blockquote class="quote">
+            “Code sirf chalna nahi chahiye — usme <strong>feeling</strong> honi chahiye. Fast, clean, maintainable aur developer-friendly — yeh chaar cheezein compromise nahi hoti mere projects mein.”
+          </blockquote>
+        </div>
+
+        <div class="modal-contact">
+          <a href="mailto:asharjamali26@gmail.com?subject=Hey%20Ashhar%20—%20Let's%20Build%20Something%20Epic">
+            Let's Create Something Epic <i class="fas fa-rocket"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Generate stars for main page
+    function createStars(containerId, count = 180) {
+      const container = document.getElementById(containerId);
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 2.8 + 0.6;
+        star.style.width = star.style.height = size + 'px';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 6 + 's';
+        star.style.setProperty('--drift-x', (Math.random() - 0.5) * 240 + 'vw');
+        star.style.setProperty('--drift-y', (Math.random() - 0.5) * 240 + 'vh');
+        container.appendChild(star);
+      }
+    }
+
+    createStars('starsContainer');
+    createStars('modalStars', 140); // slightly fewer in modal for performance
+
+    // Modal controls
+    const modal = document.getElementById('aboutModal');
+    const openBtn = document.getElementById('openModalBtn');
+    const closeBtn = document.querySelector('.modal-close');
+
+    openBtn.addEventListener('click', () => {
+      modal.classList.add('show');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.classList.remove('show');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('show');
+      }
+    });
+  </script>
+</body>
+</html>
