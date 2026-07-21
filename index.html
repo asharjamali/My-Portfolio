@@ -708,63 +708,309 @@
       color: var(--second-bg-color);
     }
 
-    /* Certificates section styling */
-    .certificates {
-      background: var(--certificates-bg);
-      padding: 10rem 9% 7rem;
-    }
+    /* ==========================================
+   Certificates Section
+========================================== */
 
-    .certificates-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 2rem;
-    }
+.certificates{
+    background: var(--certificates-bg);
+    padding: 10rem 9% 7rem;
+}
 
-    .certificate-box {
-      background: var(--second-bg-color);
-      padding: 2rem;
-      border-radius: 1rem;
-      text-align: center;
-      transition: all 0.3s ease;
-      box-shadow: 0 0 0.5rem var(--bg-color);
-    }
+.certificates .heading{
+    text-align:center;
+    margin-bottom:5rem;
+}
 
-    .certificate-box:hover {
-      transform: scale(1.03);
-      box-shadow: 0 0 1.5rem var(--main-color);
-    }
+.certificates-container{
 
-    .certificate-box i {
-      font-size: 5rem;
-      color: var(--main-color);
-      margin-bottom: 1rem;
-    }
+    display:grid;
 
-    .certificate-box h3 {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-    }
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
 
-    .certificate-box p {
-      font-size: 1.4rem;
-      margin-bottom: 2rem;
-    }
+    gap:2.5rem;
 
-    .certificate-box a {
-      display: inline-block;
-      padding: 1rem 2rem;
-      background: var(--main-color);
-      border-radius: 4rem;
-      font-size: 1.6rem;
-      color: var(--second-bg-color);
-      transition: all 0.3s ease;
-    }
+    align-items:stretch;
 
-    .certificate-box a:hover {
-      background: var(--accent-color);
-      box-shadow: 0 0 1rem var(--main-color);
-      transform: translateY(-0.3rem);
-    }
+}
+
+/* ==========================
+   Certificate Card
+========================== */
+
+.certificate-box{
+
+    background:var(--second-bg-color);
+
+    border-radius:1.8rem;
+
+    padding:2.5rem;
+
+    text-align:center;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+
+    min-height:380px;
+
+    border:.2rem solid transparent;
+
+    transition:.35s ease;
+
+    box-shadow:0 0 .8rem rgba(0,0,0,.15);
+
+}
+
+.certificate-box:hover{
+
+    transform:translateY(-8px);
+
+    border-color:var(--main-color);
+
+    box-shadow:0 0 2rem var(--main-color);
+
+}
+
+/* ==========================
+   Icon
+========================== */
+
+.certificate-box i{
+
+    font-size:5.5rem;
+
+    color:var(--main-color);
+
+    margin-bottom:1.5rem;
+
+}
+
+/* ==========================
+   Heading
+========================== */
+
+.certificate-box h3{
+
+    font-size:2.2rem;
+
+    color:var(--text-color);
+
+    margin-bottom:1rem;
+
+}
+
+.certificate-box h4{
+
+    font-size:1.5rem;
+
+    color:var(--main-color);
+
+    font-weight:500;
+
+    margin-bottom:1.5rem;
+
+}
+
+/* ==========================
+   Description
+========================== */
+
+.certificate-box p{
+
+    font-size:1.5rem;
+
+    line-height:1.8;
+
+    color:var(--text-color);
+
+    margin-bottom:2rem;
+
+    flex-grow:1;
+
+}
+
+/* ==========================
+   Button
+========================== */
+
+.certificate-box .btn{
+
+    display:inline-block;
+
+    margin-top:auto;
+
+    padding:1rem 2.5rem;
+
+    border-radius:5rem;
+
+    background:var(--main-color);
+
+    color:var(--second-bg-color);
+
+    font-size:1.5rem;
+
+    font-weight:600;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+}
+
+.certificate-box .btn:hover{
+
+    background:var(--accent-color);
+
+    transform:translateY(-3px);
+
+    box-shadow:0 0 1.5rem var(--main-color);
+
+}
+
+/* ==========================================
+   Tablet
+========================================== */
+
+@media (max-width:991px){
+
+.certificates{
+
+padding:8rem 5%;
+
+}
+
+.certificates-container{
+
+grid-template-columns:repeat(2,1fr);
+
+gap:2rem;
+
+}
+
+}
+
+/* ==========================================
+   Mobile
+========================================== */
+
+@media (max-width:768px){
+
+.certificates{
+
+padding:7rem 4%;
+
+}
+
+.certificates-container{
+
+grid-template-columns:1fr;
+
+}
+
+.certificate-box{
+
+min-height:auto;
+
+padding:2rem;
+
+}
+
+.certificate-box i{
+
+font-size:4.8rem;
+
+}
+
+.certificate-box h3{
+
+font-size:2rem;
+
+}
+
+.certificate-box h4{
+
+font-size:1.4rem;
+
+}
+
+.certificate-box p{
+
+font-size:1.4rem;
+
+}
+
+.certificate-box .btn{
+
+width:100%;
+
+padding:1.2rem;
+
+}
+
+}
+
+/* ==========================================
+   Small Mobile
+========================================== */
+
+@media (max-width:480px){
+
+.certificates{
+
+padding:6rem 1.8rem;
+
+}
+
+.certificates-container{
+
+gap:1.8rem;
+
+}
+
+.certificate-box{
+
+padding:1.8rem;
+
+border-radius:1.5rem;
+
+}
+
+.certificate-box i{
+
+font-size:4.2rem;
+
+}
+
+.certificate-box h3{
+
+font-size:1.8rem;
+
+}
+
+.certificate-box h4{
+
+font-size:1.3rem;
+
+}
+
+.certificate-box p{
+
+font-size:1.3rem;
+
+line-height:1.7;
+
+}
+
+.certificate-box .btn{
+
+font-size:1.4rem;
+
+}
+
+}
 
     /* Contact section styling */
     .contact {
@@ -1284,7 +1530,7 @@
 
     </div>
     <div class="home-img">
-      <img src="aj.jpg" alt="Ashhar Jamali">
+      <img src="ashhar2.png" alt="Ashhar Jamali">
     </div>
   </section>
 
@@ -1295,7 +1541,7 @@
     </h2>
     <div class="about-container">
       <div class="about-img">
-        <img src="ashhar2.png" alt="Ashhar Jamali">
+        <img src="aj.jpg" alt="Ashhar Jamali">
       </div>
       <div class="about-content">
         <h3>Frontend Developer | Data Analyst | business Analyst | 
@@ -1922,153 +2168,246 @@
   </section>
 
   <!-- Certificates Section: Showcase of earned certifications -->
-  <section class="certificates" id="certificates">
-    <h2 class="heading"><i class='bx bx-certification'></i>My
-      <span>Certificates</span>
+  <!-- ==========================
+     Certificates Section
+=========================== -->
+<section class="certificates" id="certificates">
+
+    <h2 class="heading">
+        <i class='bx bx-certification'></i>
+        My <span>Certificates</span>
     </h2>
+
     <div class="certificates-container">
 
-      <div class="certificate-box">
-        
-        
-      <div class="certificate-box"><h1>NPTEL</h1></div>
-        <i class='bx bx-cloud'></i>
-        <h3>National Programme on Technology Enhanced Learning
-        </h3>
-        <p>Completed NPTEL-certified courses from IIT Madras, IIT Kharagpur, and IIT Roorkee. 
-        </p>
-        <a href="page/NPTEL.pdf" class="btn" download>View
-          Certificate</a>
-      </div>
+        <!-- NPTEL -->
+        <div class="certificate-box">
+            <i class='bx bx-certification'></i>
 
-      <div class="certificate-box">
-        <i class='bx bxl-python'></i>
-        <h3>Advance Diploma In Computer Application.
-        </h3>
-        <br><br>
-        <p>Advanced Diploma in Computer Applications (ADCA) – Computer Fundamentals, MS Office, Tally & DBMS.
-        </p>
-        <br>
-        <br><br>
-        <a href="page/Ashhar Adca Certificate.pdf" class="btn" download>View
-          Certificate</a>
-      </div>
-      <div class="certificate-box">
-        <i class='bx bxl-python'></i>
-        <h3>Python for Data Science
-        </h3>
-       
-        <br><br>
-        <p>Data Analyst – Expertise in Data Cleaning, Data Analysis, Dashboard Creation, and Reporting using Excel, SQL, Power BI, and Python..
-        </p>
-        
-         <br>
-        
-        <a href="python.jpeg" class="btn" download>View
-          Certificate</a>
-      </div>
-      <div class="certificate-box">
-        <i class='bx bx-code-alt'></i>
-        <h3> Web Development
-        </h3>
-         <br>
-        
-       
-        <p>Web Development – Proficient in front-end and back-end development, creating secure, scalable, and responsive websites with modern web technologies.
-        </p>
-         <br>
-        <br><br>
-        <a href="page/Ashhar Web development.pdf" class="btn" download>View
-          Certificate</a>
-      </div>
-      <div class="certificate-box">
-        <i class='bx bx-data'></i>
-        <h3>Data Analysis with Pandas
-        </h3>
-        <p>Mastered data manipulation and
-          analysis
-          using
-          Pandas
-          and
-          NumPy
-          in
-          Python.
-        </p>
-        <a href="Data analysis.jpeg" class="btn" download>View
-          Certificate</a>
-      </div>
-      <div class="certificate-box">
-        <i class='bx bx-brain'></i>
-        <h3>Machine Learning Fundamentals
-        </h3>
-        <p>Learned core concepts of machine
-          learning,
-          including
-          supervised
-          and
-          unsupervised
-          learning.
-        </p>
-        <a href="ML.jpeg" class="btn" download>View
-          Certificate</a>
-      </div>
-      <div class="certificate-box">
-        <i class='bx bx-server'></i>
-        <h3>Cloud Computing Essentials
-        </h3>
-        <p>Gained expertise in cloud computing
-          concepts
-          and
-          services
-          across
-          major
-          platforms.
-        </p>
-        <a href="Cloud Computing.jpeg" class="btn" download>View
-          Certificate</a>
-      </div>
-      <div class="certificate-box">
-        <i class='bx bx-shield'></i>
-        <h3>Cybersecurity Basics
-        </h3>
-        <p>Completed training in cybersecurity
-          fundamentals,
-          including
-          threat
-          detection.
-        </p>
-        <a href="Cybersecurity.jpeg" class="btn" download>View
-          Certificate</a>
-      </div>
-      <div class="certificate-box">
-        <i class='bx bx-mobile'></i>
-        <h3>Mobile App Development
-        </h3>
-        <p>Certified in developing mobile
-          applications
-          using
-          Flutter
-          and
-          Dart.
-        </p>
-        <a href="App Development.jpeg" class="btn" download>View
-          Certificate</a>
-      </div>
-      <div class="certificate-box">
-        <i class='bx bx-git-branch'></i>
-        <h3>Version Control with Git
-        </h3>
-        <p>Mastered Git and GitHub for version
-          control
-          and
-          collaborative
-          development.
-        </p>
-        <a href="Git.jpeg" class="btn" download>View
-          Certificate</a>
-      </div>
+            <h3>NPTEL</h3>
+
+            <h4>National Programme on Technology Enhanced Learning</h4>
+
+            <p>
+                Completed NPTEL-certified courses from
+                IIT Madras, IIT Kharagpur, and IIT Roorkee.
+            </p>
+
+            <a href="page/NPTEL.pdf" class="btn" download>
+                View Certificate
+            </a>
+        </div>
+
+        <!-- ADCA -->
+        <div class="certificate-box">
+
+            <i class='bx bx-desktop'></i>
+
+            <h3>Advanced Diploma in Computer Applications</h3>
+
+            <p>
+                Computer Fundamentals, MS Office,
+                Tally ERP, Database Management,
+                and Office Automation.
+            </p>
+
+            <a href="page/Ashhar Adca Certificate.pdf"
+               class="btn"
+               download>
+
+                View Certificate
+
+            </a>
+
+        </div>
+
+        <!-- Python -->
+        <div class="certificate-box">
+
+            <i class='bx bxl-python'></i>
+
+            <h3>Python for Data Science</h3>
+
+            <p>
+                Expertise in Data Cleaning,
+                Data Analysis, Dashboard Creation,
+                Excel, SQL, Power BI and Python.
+            </p>
+
+            <a href="python.jpeg"
+               class="btn"
+               download>
+
+                View Certificate
+
+            </a>
+
+        </div>
+
+        <!-- Web Development -->
+        <div class="certificate-box">
+
+            <i class='bx bx-code-alt'></i>
+
+            <h3>Web Development</h3>
+
+            <p>
+                Skilled in developing responsive,
+                scalable and secure websites using
+                modern front-end and back-end technologies.
+            </p>
+
+            <a href="page/Ashhar Web development.pdf"
+               class="btn"
+               download>
+
+                View Certificate
+
+            </a>
+
+        </div>
+
+        <!-- Data Analysis -->
+        <div class="certificate-box">
+
+            <i class='bx bx-data'></i>
+
+            <h3>Data Analysis with Pandas</h3>
+
+            <p>
+                Learned data manipulation,
+                visualization and analysis using
+                Pandas, NumPy and Python.
+            </p>
+
+            <a href="Data analysis.jpeg"
+               class="btn"
+               download>
+
+                View Certificate
+
+            </a>
+
+        </div>
+
+        <!-- Machine Learning -->
+        <div class="certificate-box">
+
+            <i class='bx bx-brain'></i>
+
+            <h3>Machine Learning Fundamentals</h3>
+
+            <p>
+                Learned supervised and unsupervised
+                machine learning concepts with
+                practical implementation.
+            </p>
+
+            <a href="ML.jpeg"
+               class="btn"
+               download>
+
+                View Certificate
+
+            </a>
+
+        </div>
+
+        <!-- Cloud -->
+        <div class="certificate-box">
+
+            <i class='bx bx-cloud'></i>
+
+            <h3>Cloud Computing Essentials</h3>
+
+            <p>
+                Gained knowledge of cloud
+                computing concepts, deployment
+                models and cloud services.
+            </p>
+
+            <a href="Cloud Computing.jpeg"
+               class="btn"
+               download>
+
+                View Certificate
+
+            </a>
+
+        </div>
+
+        <!-- Cyber Security -->
+        <div class="certificate-box">
+
+            <i class='bx bx-shield'></i>
+
+            <h3>Cybersecurity Basics</h3>
+
+            <p>
+                Learned cybersecurity fundamentals,
+                network protection,
+                threat detection and security practices.
+            </p>
+
+            <a href="Cybersecurity.jpeg"
+               class="btn"
+               download>
+
+                View Certificate
+
+            </a>
+
+        </div>
+
+        <!-- Mobile App -->
+        <div class="certificate-box">
+
+            <i class='bx bx-mobile-alt'></i>
+
+            <h3>Mobile App Development</h3>
+
+            <p>
+                Developed cross-platform mobile
+                applications using
+                Flutter and Dart.
+            </p>
+
+            <a href="App Development.jpeg"
+               class="btn"
+               download>
+
+                View Certificate
+
+            </a>
+
+        </div>
+
+        <!-- Git -->
+        <div class="certificate-box">
+
+            <i class='bx bx-git-branch'></i>
+
+            <h3>Version Control with Git</h3>
+
+            <p>
+                Learned Git and GitHub for
+                version control,
+                collaboration and project management.
+            </p>
+
+            <a href="Git.jpeg"
+               class="btn"
+               download>
+
+                View Certificate
+
+            </a>
+
+        </div>
+
     </div>
-  </section>
+
+</section>
   </br>
   </br>
 
