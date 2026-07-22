@@ -540,83 +540,289 @@
       margin: 1rem 0 3rem;
     }
 
-    /* Skills section styling */
-    .skills {
-      background: var(--skills-bg);
-      padding: 10rem 9% 5rem;
-    }
+   /* Skills section styling */
+.skills {
+  background: var(--skills-bg);
+  padding: 8rem 9% 6rem;
+  position: relative;
+}
 
-    .skills-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 2rem;
-    }
+.heading {
+  text-align: center;
+  margin-bottom: 4rem;
+  font-size: 3.5rem;
+  font-weight: 700;
+}
 
-    .skills-box {
-      background: var(--second-bg-color);
-      padding: 2rem;
-      border-radius: 1rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      transition: all 0.3s ease;
-    }
+.heading i {
+  color: var(--main-color);
+  margin-right: 0.8rem;
+  filter: drop-shadow(0 0 10px var(--main-color));
+}
 
-    .skills-box:hover {
-      transform: translateY(-1rem);
-      box-shadow: 0 0 2rem var(--main-color);
-    }
+.heading span {
+  background: linear-gradient(135deg, var(--main-color), #00a8cc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
-    .skills-box i {
-      font-size: 5rem;
-      color: var(--main-color);
-      margin-bottom: 1rem;
-      transition: transform 0.3s ease;
-    }
+/* Container Grid Layout */
+.skills-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2.5rem;
+  align-items: stretch;
+}
 
-    .skills-box:hover i {
-      transform: scale(1.2);
-    }
+/* Glassmorphism Skill Card */
+.skills-box {
+  background: var(--second-bg-color);
+  background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.15) 100%), var(--second-bg-color);
+  padding: 2.2rem 1.8rem;
+  border-radius: 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
 
-    .skills-box h3 {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-    }
+/* Modern Card Top Glow Bar on Hover */
+.skills-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--main-color), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
 
-    .skills-box .progress-circle {
-      width: 10rem;
-      height: 10rem;
-      margin: 0 auto;
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+.skills-box:hover::before {
+  opacity: 1;
+}
 
-    .skills-box .progress-circle svg {
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-    }
+/* Hover Effect */
+.skills-box:hover {
+  transform: translateY(-0.8rem);
+  border-color: rgba(0, 168, 204, 0.4);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4), 0 0 25px var(--main-color);
+}
 
-    .skills-box .progress-circle circle {
-      fill: none;
-      stroke: var(--bg-color);
-      stroke-width: 10;
-    }
+/* Click Effect */
+.skills-box.clicked {
+  animation: clickPulse 0.6s ease-out;
+  box-shadow: 0 0 3rem var(--main-color), 0 0 1.5rem var(--main-color);
+}
 
-    .skills-box .progress-circle .progress {
-      stroke: var(--main-color);
-      stroke-linecap: round;
-      transition: stroke-dashoffset 1s ease-in-out;
-    }
+@keyframes clickPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: translateY(-0.8rem);
+  }
+}
 
-    .skills-box .progress-circle span {
-      position: absolute;
-      font-size: 1.8rem;
-      font-weight: 600;
-      color: var(--text-color);
-    }
+/* Card Header (Icon & Title) */
+.skill-box-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.skills-box i {
+  font-size: 4.5rem;
+  color: var(--main-color);
+  transition: transform 0.4s ease, filter 0.4s ease;
+  filter: drop-shadow(0 0 8px rgba(0, 168, 204, 0.3));
+}
+
+.skills-box:hover i {
+  transform: scale(1.15) rotate(5deg);
+  filter: drop-shadow(0 0 15px var(--main-color));
+}
+
+.skills-box h3 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--text-color);
+  letter-spacing: 0.5px;
+}
+
+/* Progress Circle Styling */
+.skills-box .progress-circle {
+  width: 11rem;
+  height: 11rem;
+  margin: 0.5rem auto 1.5rem;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.skills-box .progress-circle svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.skills-box .progress-circle circle {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.05);
+  stroke-width: 9;
+}
+
+.skills-box .progress-circle .progress {
+  stroke: var(--main-color);
+  stroke-width: 9;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: drop-shadow(0 0 6px var(--main-color));
+}
+
+.skills-box .progress-circle span {
+  position: absolute;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-color);
+  letter-spacing: 0.5px;
+}
+
+/* Skill Description Badge */
+.skill-desc-badge {
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0.8rem 1.2rem;
+  border-radius: 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  width: 100%;
+  margin-top: auto;
+}
+
+.skill-desc-badge p {
+  font-size: 1.25rem;
+  color: var(--text-color);
+  line-height: 1.5;
+  opacity: 0.85;
+  font-weight: 400;
+}
+
+/* Click Animations */
+.skills-box.clicked i {
+  animation: iconSpinFlip 0.6s ease-out;
+}
+
+@keyframes iconSpinFlip {
+  0% { transform: scale(1.2) rotateY(0deg); }
+  50% { transform: scale(1.3) rotateY(180deg); }
+  100% { transform: scale(1.15) rotateY(360deg); }
+}
+
+.skills-box.clicked .progress-circle span {
+  animation: textGlow 0.6s ease-out;
+}
+
+@keyframes textGlow {
+  0%, 100% { text-shadow: 0 0 5px var(--main-color); }
+  50% { text-shadow: 0 0 20px var(--main-color), 0 0 35px var(--main-color); }
+}
+
+/* Responsive Breakpoints for Mobile & Tablet */
+@media (max-width: 768px) {
+  .skills {
+    padding: 6rem 5% 4rem;
+  }
+
+  .skills-container {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.8rem;
+  }
+
+  .skills-box {
+    padding: 1.8rem 1.4rem;
+  }
+
+  .skills-box i {
+    font-size: 4rem;
+  }
+
+  .skills-box h3 {
+    font-size: 1.8rem;
+  }
+
+  .skills-box .progress-circle {
+    width: 9.5rem;
+    height: 9.5rem;
+  }
+
+  .skills-box .progress-circle span {
+    font-size: 1.7rem;
+  }
+
+  .skill-desc-badge p {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills {
+    padding: 5rem 4% 3rem;
+  }
+
+  .heading {
+    font-size: 2.8rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .skills-container {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .skills-box {
+    padding: 1.5rem 1rem;
+    border-radius: 1.2rem;
+  }
+
+  .skills-box i {
+    font-size: 3.8rem;
+  }
+
+  .skills-box h3 {
+    font-size: 1.6rem;
+  }
+
+  .skills-box .progress-circle {
+    width: 8.5rem;
+    height: 8.5rem;
+  }
+
+  .skills-box .progress-circle span {
+    font-size: 1.5rem;
+  }
+
+  .skill-desc-badge {
+    padding: 0.6rem 0.8rem;
+  }
+
+  .skill-desc-badge p {
+    font-size: 1.1rem;
+  }
+}
 
     /* Portfolio section styling */
     .portfolio {
@@ -1707,21 +1913,7 @@ font-size:1.4rem;
           PHP
           and
           CSS.
-          Strong
-          collaboration
-          skills
-          and
-          proven
-          history
-          of
-          application
-          development.
-          DHTML,
-          JavaScript,
-          MS
-          Access,
-          and
-          MySQL.
+          
         </p>
         <a href="/web.html" class="btn">Read
           More</a>
@@ -1863,157 +2055,250 @@ font-size:1.4rem;
     </div>
   </section>
 
-  <!-- Skills Section: Display of technical skills with progress circles -->
-  <section class="skills" id="skills">
-    <h2 class="heading"><i class='bx bx-star'></i>My
-      <span>Skills</span>
-    </h2>
-    <div class="skills-container">
-      <div class="skills-box" data-progress="90">
+ <!-- Skills Section: Display of technical skills with progress circles -->
+<section class="skills" id="skills">
+  <div class="skills-header">
+    <h2 class="heading"><i class='bx bx-star'></i>My <span>Skills</span></h2>
+  </div>
+
+  <div class="skills-container">
+    
+    <!-- HTML -->
+    <div class="skills-box" data-progress="90">
+      <div class="skill-box-header">
         <i class='bx bxl-html5'></i>
-        <h3>HTML
-        </h3>
-        <div class="progress-circle">
-          <svg>
-            <circle cx="50" cy="50" r="45">
-            </circle>
-            <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="28.3">
-            </circle>
-          </svg>
-          <span>90%</span>
-        </div>
+        <h3>HTML</h3>
       </div>
-
-      <div class="skills-box" data-progress="85">
-        <i class='bx bxl-css3'></i>
-        <h3>CSS
-        </h3>
-        <div class="progress-circle">
-          <svg>
-            <circle cx="50" cy="50" r="45">
-            </circle>
-            <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="42.45">
-            </circle>
-          </svg>
-          <span>85%</span>
-        </div>
+      <div class="progress-circle">
+        <svg>
+          <circle cx="50" cy="50" r="45"></circle>
+          <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="28.3"></circle>
+        </svg>
+        <span>90%</span>
       </div>
-
-      <div class="skills-box" data-progress="85">
-        <i class='bx bxl-css3'></i>
-        <h3>MySQL
-        </h3>
-        <div class="progress-circle">
-          <svg>
-            <circle cx="50" cy="50" r="45">
-            </circle>
-            <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="42.45">
-            </circle>
-          </svg>
-          <span>90%</span>
-        </div>
-      </div>
-
-      <div class="skills-box" data-progress="85">
-        <i class='bx bxl-css3'></i>
-        <h3>PowerBI
-        </h3>
-        <div class="progress-circle">
-          <svg>
-            <circle cx="50" cy="50" r="45">
-            </circle>
-            <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="42.45">
-            </circle>
-          </svg>
-          <span>95%</span>
-        </div>
-      </div>
-      <div class="skills-box" data-progress="80">
-        <i class='bx bxl-javascript'></i>
-        <h3>JavaScript
-        </h3>
-        <div class="progress-circle">
-          <svg>
-            <circle cx="50" cy="50" r="45">
-            </circle>
-            <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="56.6">
-            </circle>
-          </svg>
-          <span>80%</span>
-        </div>
-      </div>
-      <div class="skills-box" data-progress="75">
-        <i class='bx bxl-php'></i>
-        <h3>PHP
-        </h3>
-        <div class="progress-circle">
-          <svg>
-            <circle cx="50" cy="50" r="45">
-            </circle>
-            <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="70.75">
-            </circle>
-          </svg>
-          <span>75%</span>
-        </div>
-      </div>
-      <div class="skills-box" data-progress="80">
-        <i class='bx bxl-bootstrap'></i>
-        <h3>Bootstrap
-        </h3>
-        <div class="progress-circle">
-          <svg>
-            <circle cx="50" cy="50" r="45">
-            </circle>
-            <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="56.6">
-            </circle>
-          </svg>
-          <span>80%</span>
-        </div>
-      </div>
-      <div class="skills-box" data-progress="70">
-        <i class='bx bxl-python'></i>
-        <h3>Python
-        </h3>
-        <div class="progress-circle">
-          <svg>
-            <circle cx="50" cy="50" r="45">
-            </circle>
-            <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="84.9">
-            </circle>
-          </svg>
-          <span>70%</span>
-        </div>
-      </div>
-      <div class="skills-box" data-progress="65">
-        <i class='bx bxl-aws'></i>
-        <h3>AWS
-        </h3>
-        <div class="progress-circle">
-          <svg>
-            <circle cx="50" cy="50" r="45">
-            </circle>
-            <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="99.05">
-            </circle>
-          </svg>
-          <span>80%</span>
-        </div>
-      </div>
-      <div class="skills-box" data-progress="70">
-        <i class='bx bx-data'></i>
-        <h3>Data Analysis
-        </h3>
-        <div class="progress-circle">
-          <svg>
-            <circle cx="50" cy="50" r="45">
-            </circle>
-            <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="84.9">
-            </circle>
-          </svg>
-          <span>70%</span>
-        </div>
+      <div class="skill-desc-badge">
+        <p>Building strong, semantic, and accessible web structures.</p>
       </div>
     </div>
-  </section>
+
+    <!-- CSS -->
+    <div class="skills-box" data-progress="85">
+      <div class="skill-box-header">
+        <i class='bx bxl-css3'></i>
+        <h3>CSS</h3>
+      </div>
+      <div class="progress-circle">
+        <svg>
+          <circle cx="50" cy="50" r="45"></circle>
+          <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="42.45"></circle>
+        </svg>
+        <span>85%</span>
+      </div>
+      <div class="skill-desc-badge">
+        <p>Crafting responsive designs with modern animations.</p>
+      </div>
+    </div>
+
+    <!-- MySQL -->
+    <div class="skills-box" data-progress="90">
+      <div class="skill-box-header">
+        <i class='bx bxl-mysql'></i>
+        <h3>MySQL</h3>
+      </div>
+      <div class="progress-circle">
+        <svg>
+          <circle cx="50" cy="50" r="45"></circle>
+          <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="28.3"></circle>
+        </svg>
+        <span>90%</span>
+      </div>
+      <div class="skill-desc-badge">
+        <p>Efficient database management and complex queries.</p>
+      </div>
+    </div>
+
+    <!-- PowerBI -->
+    <div class="skills-box" data-progress="95">
+      <div class="skill-box-header">
+        <i class='bx bx-chart'></i>
+        <h3>PowerBI</h3>
+      </div>
+      <div class="progress-circle">
+        <svg>
+          <circle cx="50" cy="50" r="45"></circle>
+          <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="14.15"></circle>
+        </svg>
+        <span>95%</span>
+      </div>
+      <div class="skill-desc-badge">
+        <p>Creating interactive dashboards and data visualizations.</p>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <div class="skills-box" data-progress="80">
+      <div class="skill-box-header">
+        <i class='bx bxl-javascript'></i>
+        <h3>JavaScript</h3>
+      </div>
+      <div class="progress-circle">
+        <svg>
+          <circle cx="50" cy="50" r="45"></circle>
+          <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="56.6"></circle>
+        </svg>
+        <span>80%</span>
+      </div>
+      <div class="skill-desc-badge">
+        <p>Adding dynamic logic and enhancing web interactivity.</p>
+      </div>
+    </div>
+
+    <!-- Excel -->
+    <div class="skills-box" data-progress="92">
+      <div class="skill-box-header">
+        <i class='bx bxl-microsoft'></i>
+        <h3>Excel</h3>
+      </div>
+      <div class="progress-circle">
+        <svg>
+          <circle cx="50" cy="50" r="45"></circle>
+          <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="22.64"></circle>
+        </svg>
+        <span>92%</span>
+      </div>
+      <div class="skill-desc-badge">
+        <p>Advanced data manipulation, modeling, and formulas.</p>
+      </div>
+    </div>
+
+    <!-- PHP -->
+    <div class="skills-box" data-progress="75">
+      <div class="skill-box-header">
+        <i class='bx bxl-php'></i>
+        <h3>PHP</h3>
+      </div>
+      <div class="progress-circle">
+        <svg>
+          <circle cx="50" cy="50" r="45"></circle>
+          <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="70.75"></circle>
+        </svg>
+        <span>75%</span>
+      </div>
+      <div class="skill-desc-badge">
+        <p>Writing secure server-side scripts and backend logic.</p>
+      </div>
+    </div>
+
+    <!-- Bootstrap -->
+    <div class="skills-box" data-progress="80">
+      <div class="skill-box-header">
+        <i class='bx bxl-bootstrap'></i>
+        <h3>Bootstrap</h3>
+      </div>
+      <div class="progress-circle">
+        <svg>
+          <circle cx="50" cy="50" r="45"></circle>
+          <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="56.6"></circle>
+        </svg>
+        <span>80%</span>
+      </div>
+      <div class="skill-desc-badge">
+        <p>Rapid UI development utilizing mobile-first components.</p>
+      </div>
+    </div>
+
+    <!-- Python -->
+    <div class="skills-box" data-progress="70">
+      <div class="skill-box-header">
+        <i class='bx bxl-python'></i>
+        <h3>Python</h3>
+      </div>
+      <div class="progress-circle">
+        <svg>
+          <circle cx="50" cy="50" r="45"></circle>
+          <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="84.9"></circle>
+        </svg>
+        <span>70%</span>
+      </div>
+      <div class="skill-desc-badge">
+        <p>Data processing, automation scripting, and analytics.</p>
+      </div>
+    </div>
+
+    <!-- Tableau -->
+    <div class="skills-box" data-progress="87">
+      <div class="skill-box-header">
+        <i class='bx bx-table'></i>
+        <h3>Tableau</h3>
+      </div>
+      <div class="progress-circle">
+        <svg>
+          <circle cx="50" cy="50" r="45"></circle>
+          <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="36.79"></circle>
+        </svg>
+        <span>87%</span>
+      </div>
+      <div class="skill-desc-badge">
+        <p>Translating complex datasets into visual intelligence.</p>
+      </div>
+    </div>
+
+    <!-- Data Analysis -->
+    <div class="skills-box" data-progress="85">
+      <div class="skill-box-header">
+        <i class='bx bx-bar-chart-alt-2'></i>
+        <h3>Data Analysis</h3>
+      </div>
+      <div class="progress-circle">
+        <svg>
+          <circle cx="50" cy="50" r="45"></circle>
+          <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="42.45"></circle>
+        </svg>
+        <span>85%</span>
+      </div>
+      <div class="skill-desc-badge">
+        <p>Extracting actionable insights from raw data sources.</p>
+      </div>
+    </div>
+
+    <!-- Google Analytics -->
+    <div class="skills-box" data-progress="83">
+      <div class="skill-box-header">
+        <i class='bx bx-analyse'></i>
+        <h3>Google Analytics</h3>
+      </div>
+      <div class="progress-circle">
+        <svg>
+          <circle cx="50" cy="50" r="45"></circle>
+          <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="48.21"></circle>
+        </svg>
+        <span>83%</span>
+      </div>
+      <div class="skill-desc-badge">
+        <p>Tracking website traffic and reporting user behavior.</p>
+      </div>
+    </div>
+
+    <!-- AWS -->
+    <div class="skills-box" data-progress="65">
+      <div class="skill-box-header">
+        <i class='bx bxl-aws'></i>
+        <h3>AWS</h3>
+      </div>
+      <div class="progress-circle">
+        <svg>
+          <circle cx="50" cy="50" r="45"></circle>
+          <circle class="progress" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="99.05"></circle>
+        </svg>
+        <span>65%</span>
+      </div>
+      <div class="skill-desc-badge">
+        <p>Managing scalable cloud infrastructure and deployment.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
 
   <!-- Portfolio Section: Showcase of projects -->
   <section class="portfolio" id="portfolio">
@@ -2661,7 +2946,7 @@ font-size:1.4rem;
     // Typed.js for dynamic text
     if (typeof Typed !== 'undefined' && document.querySelector('.multiple-text')) {
       new Typed('.multiple-text', {
-        strings: ['CSE Student at GUG', 'Software Engineer', 'Frontend Developer', 'Data Analyst', 'Network Engineer', 'Data Engineer'],
+        strings: ['Computer Science Engineer at GUG', 'Software Engineer', 'Frontend Developer', 'Data Analyst', 'Network Engineer', 'Data Engineer'],
         typeSpeed: 100,
         backSpeed: 100,
         backDelay: 1000,
